@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=28mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123B50}
+\definecolor{accent}{HTML}{08665F}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={The least missing prime in a growing window},pdfauthor={Nicolas Fernando Martini}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Erd\H{o}s problem \#663\enspace /\enspace Growing windows}
+\fancyhead[R]{\small\sffamily\color{ink}17 December 2026}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1.}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\card}{|A|}
+\newcommand{\id}[1]{{\small\texttt{#1}}}
+\renewcommand{\refname}{\large\color{ink}References}
+\raggedbottom
+\begin{document}
+{\color{ink}\fontsize{23}{26}\selectfont\bfseries\raggedright
+The least missing prime\\in a growing window\par}
+{\large\color{accent}A counterexample to the growing-$k$ variant of Erd\H{o}s problem \#663\par}
+\smallskip
+{\sffamily\color{ink}Nicolas Fernando Martini\par}
+\medskip
+
+For natural numbers $n,k$, put
+\[
+ P_k(n)=\prod_{i=1}^{k}(n+i),\qquad
+ q(n,k)=\min\{p\text{ prime}:p\nmid P_k(n)\}.
+\]
+This minimum exists since any prime divisor of $P_k(n)+1$ misses $P_k(n)$.
+All logarithms are natural.
+
+\heading{Two questions with different quantifiers}
+The fixed-window question of Erd\H{o}s and Pomerance \cite{bloom} asks whether,
+for each fixed $k\ge 2$, there is an error $e(n)\to0$ such that eventually
+\[
+                 q(n,k)<(1+e(n))\log n.                    \tag{1}
+\]
+This is \id{Erdos663.erdos\_663} in \cite{formal}. It remains open.
+
+The stronger statement \id{Erdos663.erdos\_663.variants.growing\_k} in
+\cite{formal} asks for (1) with $k$ replaced by $k(n)$, for every
+$k:\N\to\N$ satisfying $k(n)\ge2$ eventually and $k(n)=o(\log n)$.
+The error may depend on the entire function $k$. We disprove this statement.
+
+\heading{Theorem}
+Set $k(0)=k(1)=k(2)=2$ and, for $n\ge3$, set
+\[
+        k(n)=\max\left\{2,\fl{\frac{30\log n}{\log\log n}}\right\}.
+\]
+Then $k(n)\ge2$, $k(n)=o(\log n)$, and $q(n,k(n))>5\log n$ for infinitely
+many $n$. In fact, for this same function,
+\[
+  \limsup_{n\to\infty}\frac{q(n,k(n))}{\log n}=+\infty,
+  \qquad \liminf_{n\to\infty}\frac{q(n,k(n))}{\log n}=0 .
+\]
+
+\lead{Why the window can be short}
+For each prime $p$ up to a cutoff $y$, it suffices to put one multiple of $p$
+in the window. The discussion of problem \#457 \cite{tao} uses simultaneous
+approximation to bring a common centre close to multiples of many primes
+for a window of length about $\log n$. Here we take the difference of two
+integers whose residues lie in short intervals. The difference is close to
+a multiple of each relevant prime. Its size must satisfy two competing
+conditions. A small difference keeps $\log n$ below $y/5$, while a large
+enough difference makes $k(n)$ long enough to contain all the multiples.
+Selecting alternate blocks gives both bounds at once.
+
+\newpage
+\heading{Step 1. Elementary prime estimates}
+Write $\theta(y)=\sum_{p\le y}\log p$ and $\pi(y)=\#\{p\le y\}$, with $p$
+always prime. We will use only
+\[
+             \theta(y)\ge y/2,\qquad \pi(y)\le 4y/\log y
+             \qquad(y\ge2^{20}).                         \tag{2}
+\]
+First $\theta(N)\le 2N\log 2$ for integers $N\ge0$, by induction.
+The cases $0,1$ are immediate. For $N=2r$, the primes in $(r,2r]$
+have product dividing $\binom{2r}{r}\le2^{2r}$. For $N=2r+1\ge3$, those
+in $(r+1,2r+1]$ have product dividing $\binom{2r+1}{r}\le2^{2r}$,
+since the two middle terms are equal. In each case these primes occur in the
+numerator factorial and neither denominator factorial. Add the inductive
+bound at $r$ or $r+1$, respectively. Taking $N=\fl y$ gives the real bound.
+
+Now let $h=\fl{y/2}$ and $B=\binom{2h}{h}$. The largest term in the
+binomial expansion gives $B\ge 2^{2h}/(2h+1)$. Counting multiples of
+successive powers of $p$ in each factorial gives
+\[
+ v_p(B)=\sum_{j\ge1}\big(\fl{2h/p^j}-2\fl{h/p^j}\big).
+\]
+Each term is zero or one. First powers contribute at most $\theta(y)$ to
+$\log B$. Higher powers require $p\le\sqrt y$ and contribute at most
+$\log y$ per prime, since $p^j\le y$. Thus
+\[
+ \theta(y)\ge(y-2)\log2-\log(y+1)-\sqrt y\log y.
+\]
+The midpoint tangent and secant of $1/t$ on $[1,2]$ give
+$2/3<\log2<3/4$ by integration. For $y\ge2^{20}$, $\log y/\sqrt y$
+decreases and is at most $20\log2/1024<1/64$. Since
+$\log(y+1)\le2\log y$ and $2\log2\le\sqrt y\log y$, this gives
+$\theta(y)>(2/3-4/64)y>y/2$. Counting primes through $\sqrt y$
+trivially and the rest by their log weights yields
+$\pi(y)\le\sqrt y+2\theta(y)/\log y\le(1/64+4\log2)y/\log y$,
+proving (2).
+
+\heading{Step 2. Many admissible residues}
+Take $x=\log y\ge324$, $z=y/x$, $m=\fl z$ and $M_y=\prod_{p\le y}p$.
+Here $z>2$ and increases with $y$, so $z/2\le m\le z$, $m\ge2$ and $2m\le y$.
+Define
+\[
+ A=\{0\le a<M_y:a\in\mathbb Z,\quad 1\le a\bmod p\le m
+                            \text{ for every }2m<p\le y\}.
+\]
+Each prime up to $2m$ allows all residues. Each larger prime allows $m$.
+By the Chinese remainder theorem the reduction map on the integers in
+$[0,M_y)$ is a bijection onto all residue tuples. Indeed, two integers
+with the same tuple differ by a multiple of $M_y$, giving injectivity,
+and both sets have size $M_y$. Hence
+\[
+ \card=\prod_{p\le2m}p\prod_{2m<p\le y}m,\qquad
+ R:=\frac{M_y}{\card}=\prod_{2m<p\le y}\frac p m .
+\]
+Since $y/m\le2x$, (2) gives
+\[
+ \log R\le\pi(y)\log(2x)\le y f(x),\qquad f(x)=\frac{4\log(2x)}{x}.
+\]
+Here $f'(x)=4(1-\log(2x))/x^2<0$. The rational sum
+$\sum_{j=0}^{14}(162/25)^j/j!>650>648$ gives $\log648<162/25$, so
+$f(x)\le f(324)<0.08$. Thus $\log\card=\theta(y)-\log R>0.42y$.
+
+\newpage
+\heading{Step 3. A gap with upper and lower bounds}
+Put $E=e^{0.10y}$, $F=e^{0.09y}$ and $L=\fl E$. The floor costs less than
+one. Indeed, $F\ge1+0.09y>200$, so
+\[
+ E-F=F(e^{0.01y}-1)\ge0.01yF>2y\ge m+1.
+\]
+Consequently $L-m\ge F$ and $L\ge m+1$. Also
+$4L\le4E<e^{0.42y}<\card$, since $0.32y>\log4$.
+
+Partition the representatives into blocks $[jL,(j+1)L)$, allowing a short
+last block. Choose the parity of $j$ containing at least half the points
+of $A$. From each occupied block of that parity choose one point of $A$.
+Writing the resulting points as $a_1<\dots<a_t$, we have
+\[
+              tL\ge\card/2,\qquad t\ge2.
+\]
+Two selected blocks have indices differing by at least two. The last
+integer in block $j$ is $(j+1)L-1$, while block $j+2$ begins at $(j+2)L$.
+Thus each consecutive gap is at least $L+1$. Take the smallest such gap
+$d=b-a$. Telescoping gives
+\[
+ (t-1)d\le a_t-a_1<M_y,\qquad
+ t-1\ge t/2\ge\frac{\card}{4L}.
+\]
+In particular $L<d<4LR$. This spacing argument works for any $A$ in the
+specified range with $\card\ge4L$.
+
+\heading{Step 4. Shift the gap and cover the window}
+Set $n=d-m$. Since $L-m\ge F$ and $0.02y>\log4$, we have
+\[
+ e^{0.09y}<n<d<4LR\le4e^{0.18y}<e^{0.20y}.             \tag{3}
+\]
+We claim that every $p\le y$ divides $P_{2m}(n)$.
+
+\lead{Small primes}
+If $p\le2m$, choose $i=p-(n\bmod p)$. Then $1\le i\le p$ and
+$p\mid n+i$. A zero remainder gives $i=p$, so the argument never uses
+the excluded factor $n$.
+
+\lead{Larger primes}
+If $2m<p\le y$, put $u=a\bmod p$ and $v=b\bmod p$. Both are in $[1,m]$.
+As $d+u\equiv v\pmod p$, take
+\[
+             i=(m+u)-v,\qquad 1\le i\le2m-1.
+\]
+Now $n+i+v=d+u$, so $p\mid n+i$. Adding before subtracting also works
+in natural-number arithmetic. Several primes may use the same factor.
+
+\lead{Transfer to the prescribed length}
+By (3), $0<\log\log n<\log(y/5)<x$.
+Thus $30\log n/\log\log n>2.7z>2z+1$ since $z>2$.
+Taking the floor gives $k(n)\ge2m$. Every prime through $y$ therefore
+divides $P_{k(n)}(n)$, so
+\[
+                      q(n,k(n))>y>5\log n.
+\]
+The lower bound in (3) makes these $n$ arbitrarily large.
+
+\newpage
+\heading{The negation and the two limits}
+For $n\ge3$ the definition gives $k(n)\ge2$ and
+\[
+  0\le \frac{k(n)}{\log n}\le \frac{2}{\log n}+\frac{30}{\log\log n}
+         \longrightarrow0.
+\]
+Given any $e:\N\to\R$ with $e(n)\to0$, eventually $|e(n)|<1$.
+Step 4 gives $n$ beyond any proposed cutoff with
+$q(n,k(n))>5\log n>(1+e(n))\log n$. This negates the growing-window
+statement with its strict inequality. The function $k$ is unbounded, so
+the fixed-window question remains separate.
+
+\lead{Unbounded ratios with the same coefficient 30}
+Keep $x=\log y$ but use
+\[
+           m=\fl{y/x^2},\qquad L=\fl{\exp(y/\sqrt{x})}.
+\]
+Eventually $m\ge2$, $2m\le y$ and $y/m\le2x^2$. Step 2 now gives
+$\log R\le4y\log(2x^2)/x=o(y)$, so $\log\card\ge(1/2-o(1))y$
+and $\card\ge4L$ eventually. With $s=y/(2\sqrt{x})$,
+$e^{2s}-e^s\ge s(1+s)>m+1$ eventually, since $s^2/y\to\infty$.
+Hence $L-m\ge e^s$. The same gap and shift give
+\[
+  \frac{y}{2\sqrt{x}}\le\log n\le\log4+\frac{y}{\sqrt{x}}+\log R=o(y).
+\]
+In particular $0<\log\log n\le x$ eventually, and
+$30\log n/\log\log n\ge15y/x^{3/2}\ge2m$. Since $2m$ is an integer,
+the floor preserves this inequality. Coverage gives
+$q(n,k(n))/\log n>y/\log n\to\infty$ along these choices.
+
+\lead{Small ratios}
+Fix an integer $h\ge1$ and let $n=p\,2^{hp}$ as $p$ runs through the primes.
+Then $\log n\sim hp\log2$, so $k(n)=o(p)$ and eventually $k(n)<p$.
+As $p\mid n$, no index $1\le i\le k(n)$ gives $p\mid n+i$.
+Thus $q(n,k(n))\le p$. For $h=1$ the ratio has upper bound
+$p/\log n\to1/\log2$. For each fixed $h$ the liminf over all $n$ is at
+most $1/(h\log2)$. Letting $h$ grow proves the zero liminf.\hfill$\square$
+
+\heading{Small examples of the gap construction}
+Here $m$ is chosen by hand and $L=\fl{e^{y/10}}$. The table uses the
+first point in each selected block, preferring even blocks in a tie.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrcrr@{}}
+\toprule
+$y$ & $m$ & $L$ & $\card$ & $t$ & $d$ & $n$ & $2m$ & $q(n,2m)$ & $k(n)$\\
+\midrule
+17 & 2 & 5 & 192 & 93 & 441 & 439 & 4 & 19 & 101\\
+19 & 3 & 6 & 7\,290 & 3\,244 & 154 & 151 & 6 & 23 & 93\\
+23 & 4 & 9 & 215\,040 & 84\,847 & 206 & 202 & 8 & 31 & 95\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $8724-8570=154$ gives $n=151$. The factors $152$ through
+$157$ cover all primes through $19$ and miss $23$. Likewise, the gap $1\,521\,521-1\,521\,315=206$ gives $n=202$. Its eight factors cover the primes through $29$ and miss $31$. Only the last row
+beats $5\log n$ at length $2m$. These examples lie well below the
+analytic cutoff.
+
+\newpage
+\heading{Computational verification}
+The companion script \id{scripts/verify\_663\_witness.py} uses the Python
+standard library. From the repository root, run
+\par\vspace{2pt}\centerline{\id{PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify\_663\_witness.py}}\vspace{2pt}
+It enumerates the allowed residues for the restricted primes and includes
+every lift to $[0,M_y)$. It verifies the count, parity selection, gap bounds
+and divisibility for every consecutive selected gap in the table.
+Trial division gives the least missing prime for each reported window.
+For $p=2^{31}-1$ the script checks primality and obtains
+$k(p\,2^p)=2\,114\,273\,123<p$ using logarithms.
+
+\lead{Numerical bounds}
+The script brackets correctly rounded decimal logarithms and exponentials
+by adjacent decimals, then compares rational endpoints. It accepts a
+computed floor only when both endpoints agree. It checks the constants
+in (2), the rational exponential sum, and
+$f(323)>0.08013$ while $f(324)<0.07993$.
+For $x=324,325,400,500,1000,2000$ it checks the width, the CRT loss bound,
+the floor loss for $L$, (3) and the floor of $2.7y/\log(y/5)$ against $2m$.
+It also tests the second parameter choice at $x=324,900,2500$.
+At these scales it bounds $L$ by $E-1\le L\le E$ with $E$ the corresponding
+exponential. It never constructs the enormous primorial or window.
+The uniform estimates and limits follow from the proof.
+
+\lead{Negative controls}
+The nearby choice $n=150$ still gives $q(150,6)=23<5\log150$.
+It cannot arise from the indicated pair with $y=19,m=3$, since
+$d=153\equiv10\pmod{13}$ whereas $-2\le v-u\le2$.
+For an actual failure of coverage, $q(152,6)=19$.
+
+\heading{Formalization and provenance}
+\begin{sloppypar}
+\lead{Lean 4}
+The disproof \id{Erdos663.\allowbreak erdos\_\allowbreak 663.\allowbreak variants.\allowbreak growing\_\allowbreak k} (via
+\id{Erdos663.\allowbreak erdos\_\allowbreak 663\_\allowbreak growing\_\allowbreak k\_\allowbreak false}) is completely formalized in
+Lean~4 (\id{v4.37.0}) against Mathlib (\id{v4.37.0}). \id{Challenge.lean}
+states the exact negation of upstream
+\id{FormalConjectures/\allowbreak ErdosProblems/\allowbreak 663.lean} against Mathlib alone;
+\id{Erdos663/\allowbreak Definitions.lean} mirrors both statements;
+\id{Erdos663/\allowbreak Lemmas.lean} (\id{Erdos663Prep}) proves the Mathlib Chebyshev
+bounds, CRT count, parity-block pigeonhole, divisibility transfer, and
+\id{Erdos663Prep.\allowbreak witness} ($q(n,k(n))>2\log n$); and
+\id{Erdos663/\allowbreak MainTheorem.lean} (re-exported by \id{Solution.lean}) closes
+the proof with zero \id{sorry}, zero \id{native\_decide}, and only
+\id{propext}, \id{Classical.choice}, \id{Quot.sound}, verified by
+\id{Audit.lean}, \id{comparator.json}, and \id{./verify.sh}. The two paper
+limit remarks ($\limsup=\infty$ and $\liminf=0$) remain prose results here.
+\end{sloppypar}
+
+\lead{Prior work}
+The project search on 17 December 2026 found no earlier resolution of this
+variant in the problem discussion, GitHub searches, arXiv or the solution
+registries checked. This dated search cannot establish priority.
+The related approximation argument for \#457 is discussed in \cite{tao}.
+
+\lead{AI assistance}
+Gemini 4 Neon, Codex GPT-6.3 Astra, and Claude Opus 5.5 assisted with the
+construction, independent reviews, computations, formalization work, and
+preparation of this note.
+\vspace{-10pt}
+\begingroup\small\raggedright
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

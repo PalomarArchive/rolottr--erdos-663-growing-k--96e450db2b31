@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of the growing-k variant of Erdős Problem #663"
+  description: >-
+    A complete, elementary Lean 4 formalization disproving the growing-k variant
+    of Erdős Problem #663 (Erdos663.erdos_663.variants.growing_k from
+    google-deepmind/formal-conjectures). For natural numbers n, k, let q(n, k)
+    denote the least prime not dividing the product of k consecutive integers
+    (n + 1)...(n + k). While the fixed-k question of Erdős and Pomerance
+    (whether q(n, k) < (1 + o(1)) log n for fixed k >= 2) remains open, we
+    disprove the stronger conjecture asserting q(n, k(n)) < (1 + o(1)) log n for
+    every function k(n) >= 2 with k(n) = o(log n). With
+    k(n) = max(2, floor(30 log n / log log n)) = o(log n), a Chinese-remainder
+    residue set modulo the primorial y# combined with a parity-block pigeonhole
+    argument at scale L = floor(exp(y / 10)) and elementary Chebyshev prime
+    bounds produces arbitrarily large n such that every prime not dividing
+    prod_{i=1}^{k(n)} (n + i) exceeds 2 log n.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11N05", "11A07"]
+
+sources:
+  - title: "The least missing prime in a growing window: A counterexample to the growing-k variant of Erdős problem #663"
+    type: "original-proof"
+    relationship: "other"
+    location: "paper/erdos663_growing_k.pdf"
+    note: >-
+      Original proof formalized in this repository and accompanied by
+      paper/erdos663_growing_k.pdf. A literature search conducted on 17 December
+      2026 across erdosproblems.com, GitHub, arXiv, and formal-proof registries
+      found no prior resolution of the growing_k variant; this dated search
+      cannot establish absolute priority.
+  - title: "Erdős Problem #663"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Carl Pomerance"
+        role: "problem-proposer"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/663"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Problem statement and commentary noting that the fixed-k bound
+      q(n, k) < (1 + o(1)) log n might hold even up to k = o(log n).
+  - title: "Complete sequences of sets of integer powers"
+    authors:
+      - "Stefan A. Burr"
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+      - "Wen-Ch'ing Winnie Li"
+    type: "paper"
+    location: "Acta Arithmetica 77 (1996), no. 2, 133–138"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Primary bibliographic source for Erdős Problem #663 ([BEGL96])."
+  - title: "Some of my favourite unsolved problems"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Mathematica Japonica 46 (1997), no. 3, 527–537"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Secondary bibliographic source for Erdős Problem #663 ([Er97e])."
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/663.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f38734212fbfaf2eb2fdfc0f8cee4e0d889fce30/FormalConjectures/ErdosProblems/663.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the formal statement Erdos663.erdos_663.variants.growing_k
+      (pinned at commit f38734212fbfaf2eb2fdfc0f8cee4e0d889fce30), whose exact
+      negation is stated in Challenge.lean and proved in Solution.lean.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f38734212fbfaf2eb2fdfc0f8cee4e0d889fce30/FormalConjectures/ErdosProblems/663.lean"
+    relationship: "builds-on"
+    note: >-
+      Disproves the previously open variant Erdos663.erdos_663.variants.growing_k
+      stated in google-deepmind/formal-conjectures at commit
+      f38734212fbfaf2eb2fdfc0f8cee4e0d889fce30. The fixed-k problem
+      Erdos663.erdos_663 remains open and untouched.
+
+status:
+  scope: >-
+    Proves the exact negation of Erdos663.erdos_663.variants.growing_k using
+    Mathlib Chebyshev bounds (no prime number theorem), Chinese-remainder
+    residue counting, parity-block pigeonhole, and consecutive-integer
+    divisibility. Zero sorry in Solution, zero native_decide, standard Lean
+    axioms [propext, Classical.choice, Quot.sound] only. The fixed-k question
+    Erdos663.erdos_663 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon"
+        - "Codex GPT-6.3 Astra"
+        - "Claude Opus 5.5"
+      framework: "Multi-agent research & Lean 4 formalization workflow"
+      tool_setup: >-
+        Human-directed mathematical discovery, independent verification, Python
+        finite checks, LaTeX exposition, and Lean 4 (v4.37.0) / Mathlib
+        (v4.37.0) formalization with local lake build, #print axioms audit, and
+        Challenge/Solution Comparator configuration.
+      prompting_notes: >-
+        Constructed the explicit counterexample k(n) = max(2, floor(30 log n /
+        log log n)) via CRT residue packing modulo y# and parity-block
+        pigeonhole, formalized end-to-end in Lean 4 using only Mathlib Chebyshev
+        bounds, and cross-checked with a standalone Python witness verifier.
+  notes: >-
+    All proof obligations in Solution.lean and Erdos663/ are checked by Lean's
+    kernel with zero sorry, zero native_decide, and only standard axioms.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states the exact negation of
+    Erdos663.erdos_663.variants.growing_k from FormalConjectures/ErdosProblems/663.lean
+    with zero custom definitions and zero weakening of hypotheses. In the proof,
+    Erdos663Prep.witness establishes q(n, k(n)) > 2 log n for arbitrarily large
+    n (which suffices to contradict q(n, k(n)) < (1 + o(1)) log n), whereas the
+    companion prose note paper/erdos663_growing_k.pdf additionally derives the
+    sharper factor q(n, k(n)) > 5 log n and the limit remarks
+    limsup q(n, k(n)) / log n = +infinity and liminf q(n, k(n)) / log n = 0
+    (not formalized in Lean). The fixed-k conjecture Erdos663.erdos_663 is not
+    affected and remains open.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Nicolas Fernando Martini"
+  notes: >-
+    Statement alignment against FormalConjectures/ErdosProblems/663.lean,
+    complete Lean 4.37.0 build, #print axioms audit, Challenge/Solution type
+    identity check, independent Python finite/numerical verifier
+    (scripts/verify_663_witness.py), and independent multi-model proof reviews
+    were completed before submission.
+
+alignment:
+  namespace: "Erdos663"
+  statements:
+    - source: "Negation of FormalConjectures/ErdosProblems/663.lean (Erdos663.erdos_663.variants.growing_k)"
+      lean: "Erdos663.erdos_663.variants.growing_k"
+      module: "Solution"
+      status: "proved"
+      note: "Exact syntactic negation of the upstream FormalConjectures statement."
+    - source: "Witness: infinitely many n with q(n, k(n)) > 2 log n for k(n) = max(2, floor(30 log n / log log n))"
+      lean: "Erdos663Prep.witness"
+      module: "Erdos663.Lemmas"
+      status: "proved"
+      note: "Elementary proof using Mathlib Chebyshev bounds, CRT counting, and parity-block pigeonhole."
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures authors,
+  Thomas F. Bloom (erdosproblems.com), and Terence Tao (whose comment on
+  Erdős Problem #457 provided related background context).
